@@ -1,4 +1,3 @@
-"""Contexto do Strategy: o Checkout delega os cálculos às estratégias."""
 from decimal import Decimal
 
 from descontos import EstrategiaDesconto, SemDesconto
@@ -15,7 +14,7 @@ class Checkout:
         self.fabrica_frete: FabricaFrete = FabricaFretePadrao()
 
     def aplicar_cupom(self, desconto: EstrategiaDesconto) -> None:
-        self.desconto = desconto  # troca a estratégia em tempo de execução
+        self.desconto = desconto  
 
     def escolher_frete(self, fabrica: FabricaFrete) -> None:
         self.fabrica_frete = fabrica
@@ -23,7 +22,6 @@ class Checkout:
     def resumo(self) -> dict:
         subtotal = self.carrinho.subtotal()
         valor_desconto = self.desconto.calcular(self.carrinho)
-        # Regra de negócio: acima do limite, o frete padrão vira grátis.
         fabrica = self.fabrica_frete
         if isinstance(fabrica, FabricaFretePadrao) and subtotal - valor_desconto >= LIMITE_FRETE_GRATIS:
             fabrica = FabricaFreteGratis()
