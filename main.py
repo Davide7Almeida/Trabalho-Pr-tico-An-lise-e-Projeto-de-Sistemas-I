@@ -1,4 +1,3 @@
-"""Demonstração em console da prova de conceito."""
 from decimal import Decimal
 
 from checkout import Checkout
