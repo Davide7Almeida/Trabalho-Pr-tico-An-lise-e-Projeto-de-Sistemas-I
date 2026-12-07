@@ -1,4 +1,3 @@
-"""Modelos de domínio do carrinho de compras."""
 from __future__ import annotations
 from dataclasses import dataclass, field
 from decimal import Decimal
@@ -28,13 +27,12 @@ class ItemCarrinho:
 class Cliente:
     nome: str
     email: str
-    regiao: str  # "SUL", "SUDESTE", "NORDESTE"...
+    regiao: str  
 
 
 @dataclass
 class Carrinho:
     cliente: Cliente
-    # Composição: os itens só existem dentro do carrinho.
     itens: list[ItemCarrinho] = field(default_factory=list)
 
     def adicionar(self, produto: Produto, quantidade: int = 1) -> None:
