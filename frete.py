@@ -1,11 +1,9 @@
-"""PADRÕES STRATEGY (comportamental) e FACTORY METHOD (criacional) para o frete."""
 from abc import ABC, abstractmethod
 from decimal import Decimal
 
 from modelos import Carrinho
 
 
-# ---------- Strategy: produtos (algoritmos de cálculo) ----------
 class EstrategiaFrete(ABC):
     @abstractmethod
     def calcular(self, carrinho: Carrinho) -> Decimal:
@@ -40,13 +38,10 @@ class FreteGratis(EstrategiaFrete):
         return "Frete grátis"
 
 
-# ---------- Factory Method: criadores ----------
 class FabricaFrete(ABC):
-    """Criador: declara o método fábrica e usa o produto sem conhecer a classe concreta."""
 
     @abstractmethod
-    def criar_frete(self) -> EstrategiaFrete:  # <- Factory Method
-        ...
+    def criar_frete(self) -> EstrategiaFrete:  
 
     def cotar(self, carrinho: Carrinho) -> tuple[str, Decimal]:
         frete = self.criar_frete()
