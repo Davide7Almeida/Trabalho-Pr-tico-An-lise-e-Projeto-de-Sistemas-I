@@ -1,4 +1,3 @@
-"""PADRÃO STRATEGY (comportamental): cálculo de desconto por cupom."""
 from abc import ABC, abstractmethod
 from decimal import Decimal
 
@@ -6,7 +5,6 @@ from modelos import Carrinho
 
 
 class EstrategiaDesconto(ABC):
-    """Interface comum: todo cupom sabe calcular o seu desconto."""
 
     @abstractmethod
     def calcular(self, carrinho: Carrinho) -> Decimal:
